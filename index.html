@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>СОР №8 — Атомное ядро | 9 класс</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cyan: #00e5ff;
+    --cyan-dim: rgba(0,229,255,0.15);
+    --cyan-mid: rgba(0,229,255,0.4);
+    --bg: #030b12;
+    --bg2: #071520;
+    --bg3: #0a1e2e;
+    --text: #c8e8f5;
+    --text-dim: #5a7a90;
+    --yellow: #ffd600;
+    --red: #ff3d57;
+    --green: #00e676;
+    --card: rgba(7,21,32,0.95);
+    --border: rgba(0,229,255,0.2);
+    --radius: 12px;
+    --glow: 0 0 20px rgba(0,229,255,0.3), 0 0 60px rgba(0,229,255,0.1);
+    --glow-strong: 0 0 30px rgba(0,229,255,0.6), 0 0 80px rgba(0,229,255,0.25);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Animated grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 20% 20%, rgba(0,100,200,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(0,229,255,0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 30px 0 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+  .header-badge {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--cyan);
+    background: var(--cyan-dim);
+    border: 1px solid var(--border);
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: clamp(22px, 5vw, 36px);
+    font-weight: 900;
+    line-height: 1.2;
+    color: #fff;
+    text-shadow: 0 0 40px rgba(0,229,255,0.4);
+    letter-spacing: -0.5px;
+  }
+  .header h1 span { color: var(--cyan); }
+  .header-sub {
+    margin-top: 8px;
+    color: var(--text-dim);
+    font-size: 13px;
+    font-family: 'Share Tech Mono', monospace;
+    letter-spacing: 1px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.04);
+    animation: fadeUp 0.4s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(16px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-family: 'Share Tech Mono', monospace;
+    letter-spacing: 2px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-title::before {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 16px;
+    background: var(--cyan);
+    border-radius: 2px;
+    box-shadow: var(--glow);
+  }
+
+  /* FORM */
+  .form-group { margin-bottom: 18px; }
+  .form-label {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-family: 'Share Tech Mono', monospace;
+  }
+  .form-input {
+    width: 100%;
+    background: rgba(0,229,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    caret-color: var(--cyan);
+  }
+  .form-input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(0,229,255,0.12);
+  }
+  .form-input::placeholder { color: var(--text-dim); }
+
+  .radio-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .radio-option {
+    flex: 1;
+    min-width: 80px;
+  }
+  .radio-option input { display: none; }
+  .radio-option label {
+    display: block;
+    text-align: center;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dim);
+    background: rgba(255,255,255,0.02);
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .radio-option input:checked + label {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    background: var(--cyan-dim);
+    box-shadow: var(--glow);
+  }
+  .radio-option label:hover { border-color: rgba(0,229,255,0.5); color: var(--text); }
+
+  /* DISCLAIMER */
+  .disclaimer-text {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-dim);
+    background: rgba(255,61,87,0.06);
+    border: 1px solid rgba(255,61,87,0.2);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+  .disclaimer-text strong { color: var(--red); }
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+  .check-row input[type=checkbox] { display: none; }
+  .check-box {
+    width: 22px; height: 22px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    background: rgba(0,229,255,0.03);
+  }
+  .check-row input:checked ~ .check-box {
+    border-color: var(--cyan);
+    background: var(--cyan);
+  }
+  .check-box::after {
+    content: '✓';
+    font-size: 13px;
+    color: var(--bg);
+    display: none;
+    font-weight: 900;
+  }
+  .check-row input:checked ~ .check-box::after { display: block; }
+  .check-label { font-size: 13px; color: var(--text); }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 8px;
+    border: none;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+    width: 100%;
+    margin-top: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary {
+    background: var(--cyan);
+    color: var(--bg);
+    box-shadow: var(--glow);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: #33ecff;
+    box-shadow: var(--glow-strong);
+    transform: translateY(-1px);
+  }
+  .btn-primary:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  .btn-next {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    transition: all 0.25s;
+  }
+  .btn-next.active {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    box-shadow: var(--glow);
+    background: var(--cyan-dim);
+  }
+  .btn-next.active:hover {
+    background: rgba(0,229,255,0.25);
+    box-shadow: var(--glow-strong);
+    transform: translateY(-1px);
+  }
+  .btn-next:disabled { cursor: not-allowed; }
+
+  /* QUIZ HEADER */
+  .quiz-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .q-counter {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+  .q-counter span { color: var(--cyan); font-size: 18px; font-weight: 700; }
+
+  /* TIMER */
+  .timer-wrap { flex: 1; min-width: 140px; }
+  .timer-bar-bg {
+    height: 6px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 5px;
+  }
+  .timer-bar {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s linear, background-color 0.5s ease;
+    background: var(--cyan);
+  }
+  .timer-val {
+    text-align: right;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .timer-val.warn { color: var(--yellow); }
+  .timer-val.danger { color: var(--red); }
+
+  /* PROGRESS */
+  .progress-strip {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+  }
+  .progress-dot {
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.08);
+    transition: background 0.3s;
+  }
+  .progress-dot.done { background: var(--cyan); box-shadow: 0 0 6px rgba(0,229,255,0.5); }
+  .progress-dot.current { background: rgba(0,229,255,0.4); animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  /* QUESTION */
+  .q-type-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-family: 'Share Tech Mono', monospace;
+    letter-spacing: 2px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .q-type-badge.theory {
+    background: rgba(0,229,255,0.1);
+    border: 1px solid rgba(0,229,255,0.3);
+    color: var(--cyan);
+  }
+  .q-type-badge.calc {
+    background: rgba(255,214,0,0.1);
+    border: 1px solid rgba(255,214,0,0.3);
+    color: var(--yellow);
+  }
+
+  .q-text {
+    font-size: clamp(15px, 3vw, 18px);
+    font-weight: 600;
+    line-height: 1.6;
+    color: #fff;
+    margin-bottom: 22px;
+  }
+
+  /* OPTIONS */
+  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    background: rgba(255,255,255,0.02);
+    transition: all 0.18s;
+    user-select: none;
+  }
+  .opt:hover { border-color: rgba(0,229,255,0.4); background: rgba(0,229,255,0.04); }
+  .opt.selected {
+    border-color: var(--cyan);
+    background: var(--cyan-dim);
+    box-shadow: var(--glow);
+  }
+  .opt-letter {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+    flex-shrink: 0;
+    transition: all 0.18s;
+    background: rgba(255,255,255,0.03);
+  }
+  .opt.selected .opt-letter {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    background: rgba(0,229,255,0.15);
+    box-shadow: 0 0 10px rgba(0,229,255,0.3);
+  }
+  .opt-text { font-size: 14px; line-height: 1.5; padding-top: 3px; }
+
+  /* NUMERIC INPUT */
+  .numeric-wrap { margin-bottom: 24px; }
+  .numeric-label {
+    font-size: 12px;
+    font-family: 'Share Tech Mono', monospace;
+    letter-spacing: 1.5px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .numeric-input {
+    width: 100%;
+    background: rgba(0,229,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    color: var(--cyan);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    caret-color: var(--cyan);
+    text-align: center;
+    letter-spacing: 4px;
+  }
+  .numeric-input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(0,229,255,0.12), var(--glow);
+  }
+  .numeric-hint {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-align: center;
+    margin-top: 8px;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  /* RESULTS */
+  .result-hero {
+    text-align: center;
+    padding: 32px 0 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+  .result-score-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    border: 3px solid var(--cyan);
+    box-shadow: var(--glow-strong), inset 0 0 30px rgba(0,229,255,0.08);
+    margin: 0 auto 18px;
+    flex-direction: column;
+  }
+  .result-score-num {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--cyan);
+    line-height: 1;
+    text-shadow: 0 0 20px rgba(0,229,255,0.7);
+  }
+  .result-score-of {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+  .result-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .result-meta {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+  }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .result-cell {
+    background: rgba(0,229,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .result-cell-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    font-family: 'Share Tech Mono', monospace;
+    margin-bottom: 6px;
+  }
+  .result-cell-val {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .result-status {
+    text-align: center;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+  }
+  .result-status.ok { background: rgba(0,230,118,0.1); border: 1px solid rgba(0,230,118,0.3); color: var(--green); }
+  .result-status.fail { background: rgba(255,61,87,0.1); border: 1px solid rgba(255,61,87,0.3); color: var(--red); }
+  .result-status.mid { background: rgba(255,214,0,0.1); border: 1px solid rgba(255,214,0,0.3); color: var(--yellow); }
+
+  .send-status {
+    text-align: center;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    margin-top: 10px;
+    min-height: 18px;
+  }
+  .send-status.sending { color: var(--text-dim); }
+  .send-status.sent { color: var(--green); }
+  .send-status.error { color: var(--red); }
+
+  /* CHEAT OVERLAY */
+  .cheat-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(3,11,18,0.97);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+    padding: 32px;
+  }
+  .cheat-overlay.show { display: flex; }
+  .cheat-icon { font-size: 64px; animation: shake 0.5s ease; }
+  @keyframes shake {
+    0%,100%{transform:rotate(0)} 25%{transform:rotate(-10deg)} 75%{transform:rotate(10deg)}
+  }
+  .cheat-title { font-size: 28px; font-weight: 900; color: var(--red); text-shadow: 0 0 30px rgba(255,61,87,0.6); }
+  .cheat-sub { font-size: 15px; color: var(--text-dim); max-width: 400px; line-height: 1.6; }
+
+  /* LOADING */
+  .loading-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(3,11,18,0.85);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .loading-overlay.show { display: flex; }
+  .spinner {
+    width: 48px; height: 48px;
+    border: 3px solid var(--border);
+    border-top-color: var(--cyan);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text { font-family: 'Share Tech Mono', monospace; font-size: 13px; color: var(--cyan); }
+
+  /* HIDDEN */
+  .hidden { display: none !important; }
+
+  /* MOBILE */
+  @media (max-width: 500px) {
+    .card { padding: 20px 16px; }
+    .result-grid { grid-template-columns: 1fr; }
+    .radio-group { gap: 8px; }
+    .q-text { font-size: 15px; }
+    .opt { padding: 12px 12px; }
+    .result-score-wrap { width: 100px; height: 100px; }
+    .result-score-num { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cheat-overlay" id="cheatOverlay">
+  <div class="cheat-icon">⚠️</div>
+  <div class="cheat-title">Тест завершён</div>
+  <div class="cheat-sub">Обнаружено переключение вкладки или сворачивание окна. Попытка зафиксирована как нарушение.</div>
+</div>
+
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div class="loading-text">Отправка результатов...</div>
+</div>
+
+<div class="wrap">
+  <div class="header">
+    <div class="header-badge">Физика · 9 класс</div>
+    <h1>СОР №8 — <span>Атомное ядро</span></h1>
+    <div class="header-sub">Суммативное оценивание за раздел</div>
+  </div>
+
+  <!-- REGISTRATION -->
+  <div id="screenReg" class="card">
+    <div class="card-title">Регистрация</div>
+
+    <div class="form-group">
+      <label class="form-label">Фамилия и имя</label>
+      <input class="form-input" id="inputName" type="text" placeholder=" " autocomplete="off" spellcheck="false">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Класс</label>
+      <div class="radio-group" id="classGroup">
+        <div class="radio-option">
+          <input type="radio" name="klass" id="k9e" value="9Е">
+          <label for="k9e">9Е</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" name="klass" id="k9z" value="9З">
+          <label for="k9z">9З</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Вариант</label>
+      <div class="radio-group" id="variantGroup">
+        <div class="radio-option">
+          <input type="radio" name="variant" id="v1" value="1">
+          <label for="v1">Вариант 1</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" name="variant" id="v2" value="2">
+          <label for="v2">Вариант 2</label>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="btnToDisclaimer" disabled>Продолжить →</button>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div id="screenDisclaimer" class="card hidden">
+    <div class="card-title">Условия тестирования</div>
+    <div class="disclaimer-text">
+      <strong>Важно!</strong> Внимательно прочитайте условия:<br><br>
+      • Тест содержит <strong>17 вопросов</strong>: 15 теоретических и 2 расчётные задачи.<br>
+      • На каждый вопрос отводится <strong>90 секунд</strong>. По истечении — автопереход.<br>
+      • <strong>Возврат к предыдущим вопросам невозможен.</strong><br>
+      • При переключении вкладки или сворачивании окна — тест немедленно завершается.<br>
+      • Использование дополнительных материалов запрещено.<br>
+      • Результаты автоматически отправляются учителю.<br><br>
+      <strong>Нажимая «Начать», вы подтверждаете самостоятельное выполнение работы.</strong>
+    </div>
+
+    <label class="check-row" id="checkRow">
+      <input type="checkbox" id="agreeCheck">
+      <span class="check-box"></span>
+      <span class="check-label">Я ознакомлен(а) с условиями и готов(а) начать тест</span>
+    </label>
+
+    <button class="btn btn-primary" id="btnStart" disabled>Начать тест</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="screenQuiz" class="hidden">
+    <div class="quiz-top">
+      <div class="q-counter">Вопрос <span id="qNum">1</span> / 17</div>
+      <div class="timer-wrap">
+        <div class="timer-bar-bg"><div class="timer-bar" id="timerBar"></div></div>
+        <div class="timer-val" id="timerVal">90с</div>
+      </div>
+    </div>
+
+    <div class="progress-strip" id="progressStrip"></div>
+
+    <div class="card" id="qCard">
+      <div id="qTypeBadge" class="q-type-badge theory">Теоретический</div>
+      <div class="q-text" id="qText"></div>
+
+      <div class="options hidden" id="optionsWrap"></div>
+      <div class="numeric-wrap hidden" id="numericWrap">
+        <span class="numeric-label">Введите целое число</span>
+        <input class="numeric-input" id="numericInput" type="number" step="1" placeholder="0" autocomplete="off">
+        <div class="numeric-hint">Введите только целое число (без единиц измерения)</div>
+      </div>
+
+      <button class="btn btn-next" id="btnNext" disabled>Следующий вопрос →</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="screenResult" class="card hidden">
+    <div class="result-hero">
+      <div class="result-score-wrap" id="scoreWrap">
+        <div class="result-score-num" id="scoreNum">0</div>
+        <div class="result-score-of">из 17</div>
+      </div>
+      <div class="result-title" id="resultTitle">Результат</div>
+      <div class="result-meta" id="resultMeta"></div>
+    </div>
+
+    <div class="result-grid">
+      <div class="result-cell">
+        <div class="result-cell-label">Ученик</div>
+        <div class="result-cell-val" id="rName">—</div>
+      </div>
+      <div class="result-cell">
+        <div class="result-cell-label">Класс</div>
+        <div class="result-cell-val" id="rClass">—</div>
+      </div>
+      <div class="result-cell">
+        <div class="result-cell-label">Вариант</div>
+        <div class="result-cell-val" id="rVariant">—</div>
+      </div>
+      <div class="result-cell">
+        <div class="result-cell-label">Тип попытки</div>
+        <div class="result-cell-val" id="rAttemptType">Стандартная</div>
+      </div>
+    </div>
+
+    <div class="result-status" id="resultStatus"></div>
+    <div class="send-status sending" id="sendStatus">⏳ Отправка результатов...</div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// QUESTIONS DATA
+// ============================================================
+const QUESTIONS = {
+  1: [
+    // Variant 1 — 15 theory + 2 calc
+    {
+      type: 'theory',
+      text: 'Что такое ядерные силы?',
+      options: [
+        'Электромагнитные силы притяжения между протонами',
+        'Силы притяжения между нуклонами, действующие на очень малых расстояниях (~10⁻¹⁵ м)',
+        'Гравитационные силы между ядрами атомов',
+        'Силы отталкивания между нейтронами'
+      ],
+      answer: 1
+    },
+    {
+      type: 'theory',
+      text: 'Дефект масс ядра — это:',
+      options: [
+        'Разность масс протона и нейтрона',
+        'Разность суммы масс нуклонов и массы ядра',
+        'Масса, выделяемая при делении ядра',
+        'Разность масс атома и его ядра'
+      ],
+      answer: 1
+    },
+    {
+      type: 'theory',
+      text: 'Энергия связи атомного ядра определяется по формуле:',
+      options: [
+        'E = mc²',
+        'E = Δm · c²',
+        'E = hν',
+        'E = ½mv²'
+      ],
+      answer: 1
+    },
+    {
+      type: 'theory',
+      text: 'Цепная ядерная реакция возможна при выполнении условия:',
+      options: [
+        'Масса урана равна критической',
+        'Коэффициент размножения нейтронов k ≥ 1',
+        'Температура вещества выше 10⁷ К',
+        'Скорость нейтронов равна скорости света'
+      ],
+      answer: 1
+    },
+    {
+      type: 'theory',
+      text: 'Какова роль замедлителя в ядерном реакторе?',
+      options: [
+        'Поглощать избыточные нейтроны',
+        'Охлаждать активную зону',
+        'Замедлять быстрые нейтроны до тепловых скоростей',
+        'Делить ядра урана'
+      ],
+      answer: 2
+    },
+    {
+      type: 'theory',
+      text: 'Закон радиоактивного распада описывает:',
+      options: [
+        'Линейное уменьшение числа ядер со временем',
+        'Экспоненциальное уменьшение числа радиоактивных ядер',
+        'Квадратичный рост числа распадов',
+        'Периодическое изменение активности'
+      ],
+      answer: 1
+    },
+    {
+      type: 'theory',
+      text: 'Что называют периодом полураспада?',
+      options: [
+        'Время полного распада всех ядер',
+        'Время, за которое распадается половина всех ядер данного вещества',
+        'Время, за которое активность увеличивается вдвое',
+        'Время одного акта распада'
+      ],
+      answer: 1
+    },
+    {
+      type: 'theory',
+      text: 'Термоядерная реакция — это:',
+      options: [
+        'Деление тяжёлых ядер на части',
+        'Слияние лёгких ядер при высокой температуре с выделением энергии',
+        'Распад радиоактивных элементов при нагреве',
+        'Реакция нейтронов с протонами'
+      ],
+      answer: 1
+    },
+    {
+      type: 'theory',
+      text: 'Почему для термоядерной реакции необходима сверхвысокая температура (~10⁸ К)?',
+      options: [
+        'Чтобы нейтроны набрали достаточную скорость',
+        'Чтобы преодолеть кулоновский барьер отталкивания между ядрами',
+        'Чтобы разрушить электронные оболочки атомов',
+        'Чтобы вызвать деление тяжёлых ядер'
+      ],
+      answer: 1
+    },
+    {
+      type: 'theory',
+      text: 'Какое излучение наиболее опасно при внутреннем облучении?',
+      options: [
+        'Гамма-излучение',
+        'Бета-излучение',
+        'Альфа-излучение',
+        'Рентгеновское излучение'
+      ],
+      answer: 2
+    },
+    {
+      type: 'theory',
+      text: 'Радиоизотопы применяются в медицине для:',
+      options: [
+        'Производства лекарств на химическом уровне',
+        'Диагностики и лечения онкологических заболеваний',
+        'Хирургических операций без наркоза',
+        'Синтеза новых химических элементов'
+      ],
+      answer: 1
+    },
+    {
+      type: 'theory',
+      text: 'Какие частицы являются элементарными?',
+      options: [
+        'Протон, нейтрон, атом',
+        'Электрон, протон, нейтрон (согласно стандартной модели — кварки и лептоны)',
+        'Молекула, ион, атом',
+        'Нейтрон, ядро, атом'
+      ],
+      answer: 1
+    },
+    {
+      type: 'theory',
+      text: 'Защита от гамма-излучения обеспечивается:',
+      options: [
+        'Тонким листом алюминия',
+        'Резиновыми перчатками',
+        'Толстым слоем свинца или бетона',
+        'Стеклянным экраном'
+      ],
+      answer: 2
+    },
+    {
+      type: 'theory',
+      text: 'В ядерном реакторе управляющие стержни изготавливают из:',
+      options: [
+        'Графита — хорошего замедлителя',
+        'Урана — для поддержания реакции',
+        'Кадмия или бора — поглотителей нейтронов',
+        'Алюминия — отражателя нейтронов'
+      ],
+      answer: 2
+    },
+    {
+      type: 'theory',
+      text: 'При делении ядра урана-235 одним нейтроном выделяется, в среднем, нейтронов:',
+      options: ['1', '2–3', '5–6', '10'],
+      answer: 1
+    },
+    {
+      type: 'calc',
+      text: 'Начальное число радиоактивных ядер N₀ = 800. Период полураспада T₁/₂ = 10 лет. Сколько ядер останется через 30 лет? (Введите целое число)',
+      answer: 100
+    },
+    {
+      type: 'calc',
+      text: 'Дефект масс ядра гелия-4 составляет Δm = 0,0304 а.е.м. Найдите энергию связи ядра в МэВ, если 1 а.е.м. соответствует 931,5 МэВ. Округлите до целых. (Введите целое число)',
+      answer: 28
+    }
+  ],
+  2: [
+    // Variant 2 — 15 theory + 2 calc
+    {
+      type: 'theory',
+      text: 'Ядерные силы обладают свойством насыщения. Это означает:',
+      options: [
+        'Они действуют между всеми частицами в ядре',
+        'Каждый нуклон взаимодействует лишь с ограниченным числом соседей',
+        'Они возрастают с расстоянием',
+        'Они одинаковы по величине для всех элементов'
+      ],
+      answer: 1
+    },
+    {
+      type: 'theory',
+      text: 'Удельная энергия связи — это:',
+      options: [
+        'Полная энергия связи ядра',
+        'Энергия связи одного нуклона в ядре',
+        'Энергия, выделяемая при распаде ядра',
+        'Кинетическая энергия нуклонов'
+      ],
+      answer: 1
+    },
+    {
+      type: 'theory',
+      text: 'При делении ядра урана-235 выделяется около:',
+      options: ['1 МэВ', '10 МэВ', '200 МэВ', '1000 МэВ'],
+      answer: 2
+    },
+    {
+      type: 'theory',
+      text: 'Критическая масса — это:',
+      options: [
+        'Масса ядерного реактора',
+        'Минимальная масса делящегося вещества, при которой возможна самоподдерживающаяся цепная реакция',
+        'Масса ядра урана-235',
+        'Масса всех нейтронов в реакторе'
+      ],
+      answer: 1
+    },
+    {
+      type: 'theory',
+      text: 'Теплоноситель в ядерном реакторе предназначен для:',
+      options: [
+        'Замедления нейтронов',
+        'Поглощения нейтронов',
+        'Отвода тепла из активной зоны',
+        'Деления ядер'
+      ],
+      answer: 2
+    },
+    {
+      type: 'theory',
+      text: 'Активность радиоактивного источника — это:',
+      options: [
+        'Число нейтронов в ядре',
+        'Число радиоактивных распадов в единицу времени',
+        'Масса радиоактивного вещества',
+        'Заряд ядра'
+      ],
+      answer: 1
+    },
+    {
+      type: 'theory',
+      text: 'Единица активности в системе СИ:',
+      options: ['Зиверт (Зв)', 'Грей (Гр)', 'Беккерель (Бк)', 'Рентген (Р)'],
+      answer: 2
+    },
+    {
+      type: 'theory',
+      text: 'Источником энергии Солнца является:',
+      options: [
+        'Деление ядер урана',
+        'Горение водорода в кислороде',
+        'Термоядерный синтез водорода в гелий',
+        'Радиоактивный распад тяжёлых элементов'
+      ],
+      answer: 2
+    },
+    {
+      type: 'theory',
+      text: 'Условие термоядерного синтеза по критерию Лоусона включает:',
+      options: [
+        'Малую температуру и большую плотность',
+        'Высокую температуру, высокую плотность плазмы и достаточное время удержания',
+        'Только высокое давление',
+        'Наличие делящегося вещества'
+      ],
+      answer: 1
+    },
+    {
+      type: 'theory',
+      text: 'Наибольшую проникающую способность имеет:',
+      options: [
+        'Альфа-излучение',
+        'Бета-излучение',
+        'Гамма-излучение',
+        'Поток протонов'
+      ],
+      answer: 2
+    },
+    {
+      type: 'theory',
+      text: 'Радиоизотоп йод-131 используется в медицине для:',
+      options: [
+        'Диагностики и лечения заболеваний щитовидной железы',
+        'Стерилизации хирургических инструментов',
+        'Обезболивания',
+        'Синтеза противовирусных препаратов'
+      ],
+      answer: 0
+    },
+    {
+      type: 'theory',
+      text: 'Кварки являются:',
+      options: [
+        'Элементарными частицами, составляющими адроны',
+        'Частицами антивещества',
+        'Переносчиками электромагнитного взаимодействия',
+        'Разновидностью нейтрино'
+      ],
+      answer: 0
+    },
+    {
+      type: 'theory',
+      text: 'Доза облучения измеряется в:',
+      options: ['Беккерелях', 'Зивертах', 'Вольтах', 'Джоулях'],
+      answer: 1
+    },
+    {
+      type: 'theory',
+      text: 'Какое излучение задерживается листом бумаги или кожей человека?',
+      options: [
+        'Гамма-излучение',
+        'Бета-излучение',
+        'Альфа-излучение',
+        'Нейтронное излучение'
+      ],
+      answer: 2
+    },
+    {
+      type: 'theory',
+      text: 'Бозон Хиггса — это элементарная частица, связанная с:',
+      options: [
+        'Сильным взаимодействием',
+        'Механизмом, придающим массу другим частицам',
+        'Радиоактивным распадом',
+        'Электромагнитным полем'
+      ],
+      answer: 1
+    },
+    {
+      type: 'calc',
+      text: 'Начальное число радиоактивных ядер N₀ = 1600. Период полураспада T₁/₂ = 5 лет. Сколько ядер останется через 20 лет? (Введите целое число)',
+      answer: 100
+    },
+    {
+      type: 'calc',
+      text: 'Дефект масс ядра лития-7 составляет Δm = 0,0421 а.е.м. Найдите энергию связи ядра в МэВ (1 а.е.м. = 931,5 МэВ). Округлите до целых. (Введите целое число)',
+      answer: 39
+    }
+  ]
+};
+
+// ============================================================
+// STATE
+// ============================================================
+let state = {
+  name: '',
+  klass: '',
+  variant: 0,
+  currentQ: 0,
+  answers: [],
+  score: 0,
+  cheatDone: false,
+  timerInterval: null,
+  timeLeft: 90,
+  questions: [],
+  attemptType: 'Стандартная'
+};
+
+// Google Apps Script URL — вставьте свой
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxe1X_moDCGtCC0Kz7AOrfY-ElKa2_E8-wZDWleVjgnaVjdHxza_Uw8b5cUKhy3HyRw/exec';
+
+// ============================================================
+// SCREEN MANAGEMENT
+// ============================================================
+function showScreen(id) {
+  ['screenReg','screenDisclaimer','screenQuiz','screenResult'].forEach(s => {
+    document.getElementById(s).classList.add('hidden');
+  });
+  document.getElementById(id).classList.remove('hidden');
+}
+
+// ============================================================
+// REGISTRATION
+// ============================================================
+const inputName = document.getElementById('inputName');
+const btnToDisclaimer = document.getElementById('btnToDisclaimer');
+
+function checkRegForm() {
+  const name = inputName.value.trim();
+  const klass = document.querySelector('input[name="klass"]:checked');
+  const variant = document.querySelector('input[name="variant"]:checked');
+  btnToDisclaimer.disabled = !(name.length >= 3 && klass && variant);
+}
+
+inputName.addEventListener('input', checkRegForm);
+document.querySelectorAll('input[name="klass"], input[name="variant"]').forEach(el => {
+  el.addEventListener('change', checkRegForm);
+});
+
+btnToDisclaimer.addEventListener('click', () => {
+  state.name = inputName.value.trim();
+  state.klass = document.querySelector('input[name="klass"]:checked').value;
+  state.variant = parseInt(document.querySelector('input[name="variant"]:checked').value);
+  showScreen('screenDisclaimer');
+});
+
+// ============================================================
+// DISCLAIMER
+// ============================================================
+const agreeCheck = document.getElementById('agreeCheck');
+const btnStart = document.getElementById('btnStart');
+
+document.getElementById('checkRow').addEventListener('click', () => {
+  agreeCheck.checked = !agreeCheck.checked;
+  btnStart.disabled = !agreeCheck.checked;
+});
+
+btnStart.addEventListener('click', startQuiz);
+
+// ============================================================
+// ANTI-CHEAT
+// ============================================================
+function triggerCheat() {
+  if (state.cheatDone) return;
+  if (!document.getElementById('screenQuiz').classList.contains('hidden')) {
+    state.cheatDone = true;
+    state.attemptType = 'Нарушение (смена вкладки)';
+    clearInterval(state.timerInterval);
+    document.getElementById('cheatOverlay').classList.add('show');
+    setTimeout(() => {
+      document.getElementById('cheatOverlay').classList.remove('show');
+      finishQuiz(true);
+    }, 3500);
+  }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) triggerCheat();
+});
+window.addEventListener('blur', () => {
+  triggerCheat();
+});
+
+// ============================================================
+// QUIZ
+// ============================================================
+function startQuiz() {
+  state.questions = QUESTIONS[state.variant];
+  state.currentQ = 0;
+  state.answers = new Array(17).fill(null);
+  state.score = 0;
+  state.cheatDone = false;
+
+  buildProgressStrip();
+  showScreen('screenQuiz');
+  loadQuestion(0);
+}
+
+function buildProgressStrip() {
+  const strip = document.getElementById('progressStrip');
+  strip.innerHTML = '';
+  for (let i = 0; i < 17; i++) {
+    const d = document.createElement('div');
+    d.className = 'progress-dot' + (i === 0 ? ' current' : '');
+    d.id = 'pd' + i;
+    strip.appendChild(d);
+  }
+}
+
+function updateProgressStrip(idx) {
+  for (let i = 0; i < 17; i++) {
+    const d = document.getElementById('pd' + i);
+    d.className = 'progress-dot' + (i < idx ? ' done' : i === idx ? ' current' : '');
+  }
+}
+
+function loadQuestion(idx) {
+  const q = state.questions[idx];
+  updateProgressStrip(idx);
+
+  document.getElementById('qNum').textContent = idx + 1;
+
+  // type badge
+  const badge = document.getElementById('qTypeBadge');
+  if (q.type === 'theory') {
+    badge.textContent = 'Теоретический';
+    badge.className = 'q-type-badge theory';
+  } else {
+    badge.textContent = 'Расчётная задача';
+    badge.className = 'q-type-badge calc';
+  }
+
+  document.getElementById('qText').textContent = q.text;
+
+  const optWrap = document.getElementById('optionsWrap');
+  const numWrap = document.getElementById('numericWrap');
+  const btnNext = document.getElementById('btnNext');
+  btnNext.className = 'btn btn-next';
+  btnNext.disabled = true;
+
+  if (q.type === 'theory') {
+    optWrap.classList.remove('hidden');
+    numWrap.classList.add('hidden');
+
+    optWrap.innerHTML = '';
+    const letters = ['А','Б','В','Г'];
+    q.options.forEach((opt, i) => {
+      const div = document.createElement('div');
+      div.className = 'opt';
+      div.innerHTML = `<div class="opt-letter">${letters[i]}</div><div class="opt-text">${opt}</div>`;
+      div.addEventListener('click', () => selectOption(i));
+      div.id = 'opt' + i;
+      optWrap.appendChild(div);
+    });
+  } else {
+    optWrap.classList.add('hidden');
+    numWrap.classList.remove('hidden');
+    const ni = document.getElementById('numericInput');
+    ni.value = '';
+    ni.oninput = () => {
+      const val = ni.value.trim();
+      const hasVal = val !== '' && /^-?\d+$/.test(val);
+      btnNext.disabled = !hasVal;
+      btnNext.className = 'btn btn-next' + (hasVal ? ' active' : '');
+    };
+    ni.focus();
+  }
+
+  startTimer();
+}
+
+function selectOption(i) {
+  document.querySelectorAll('.opt').forEach(el => el.classList.remove('selected'));
+  document.getElementById('opt' + i).classList.add('selected');
+  state._selectedOpt = i;
+  const btn = document.getElementById('btnNext');
+  btn.disabled = false;
+  btn.className = 'btn btn-next active';
+}
+
+document.getElementById('btnNext').addEventListener('click', nextQuestion);
+
+function nextQuestion() {
+  const q = state.questions[state.currentQ];
+  clearInterval(state.timerInterval);
+
+  if (q.type === 'theory') {
+    const sel = state._selectedOpt;
+    state.answers[state.currentQ] = sel;
+    if (sel === q.answer) state.score++;
+  } else {
+    const val = parseInt(document.getElementById('numericInput').value.trim());
+    state.answers[state.currentQ] = val;
+    if (val === q.answer) state.score++;
+  }
+
+  state._selectedOpt = undefined;
+  state.currentQ++;
+
+  if (state.currentQ >= 17) {
+    finishQuiz(false);
+  } else {
+    // animate card
+    const card = document.getElementById('qCard');
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(10px)';
+    setTimeout(() => {
+      loadQuestion(state.currentQ);
+      card.style.transition = 'opacity 0.25s, transform 0.25s';
+      card.style.opacity = '1';
+      card.style.transform = 'translateY(0)';
+      setTimeout(() => { card.style.transition = ''; }, 300);
+    }, 180);
+  }
+}
+
+// ============================================================
+// TIMER
+// ============================================================
+function startTimer() {
+  state.timeLeft = 90;
+  clearInterval(state.timerInterval);
+  updateTimer();
+
+  state.timerInterval = setInterval(() => {
+    state.timeLeft--;
+    updateTimer();
+    if (state.timeLeft <= 0) {
+      clearInterval(state.timerInterval);
+      // auto-answer null
+      const q = state.questions[state.currentQ];
+      if (q.type === 'theory') {
+        state.answers[state.currentQ] = null;
+      } else {
+        const val = document.getElementById('numericInput').value.trim();
+        state.answers[state.currentQ] = val !== '' ? parseInt(val) : null;
+        if (val !== '' && parseInt(val) === q.answer) state.score++;
+      }
+      state.currentQ++;
+      if (state.currentQ >= 17) {
+        finishQuiz(false);
+      } else {
+        loadQuestion(state.currentQ);
+      }
+    }
+  }, 1000);
+}
+
+function updateTimer() {
+  const pct = (state.timeLeft / 90) * 100;
+  const bar = document.getElementById('timerBar');
+  const val = document.getElementById('timerVal');
+  bar.style.width = pct + '%';
+
+  if (state.timeLeft > 40) {
+    bar.style.background = 'var(--cyan)';
+    val.className = 'timer-val';
+  } else if (state.timeLeft > 15) {
+    bar.style.background = 'var(--yellow)';
+    val.className = 'timer-val warn';
+  } else {
+    bar.style.background = 'var(--red)';
+    val.className = 'timer-val danger';
+  }
+  val.textContent = state.timeLeft + 'с';
+}
+
+// ============================================================
+// FINISH
+// ============================================================
+function finishQuiz(cheat) {
+  clearInterval(state.timerInterval);
+  showScreen('screenResult');
+
+  if (cheat) {
+    state.attemptType = 'Нарушение (смена вкладки)';
+  }
+
+  const score = state.score;
+  document.getElementById('scoreNum').textContent = score;
+  document.getElementById('rName').textContent = state.name;
+  document.getElementById('rClass').textContent = state.klass;
+  document.getElementById('rVariant').textContent = 'Вариант ' + state.variant;
+  document.getElementById('rAttemptType').textContent = state.attemptType;
+
+  const pct = score / 17;
+  const statusEl = document.getElementById('resultStatus');
+  let grade;
+  if (cheat) {
+    grade = 'Попытка аннулирована';
+    statusEl.className = 'result-status fail';
+    statusEl.textContent = '⛔ Попытка зафиксирована как нарушение';
+  } else if (pct >= 0.85) {
+    grade = 'Отлично';
+    statusEl.className = 'result-status ok';
+    statusEl.textContent = '✅ Отличный результат!';
+  } else if (pct >= 0.6) {
+    grade = 'Хорошо';
+    statusEl.className = 'result-status mid';
+    statusEl.textContent = '👍 Хороший результат';
+  } else {
+    grade = 'Требует доработки';
+    statusEl.className = 'result-status fail';
+    statusEl.textContent = '📚 Рекомендуется повторить материал';
+  }
+
+  document.getElementById('resultTitle').textContent = grade;
+  const now = new Date();
+  document.getElementById('resultMeta').textContent =
+    now.toLocaleDateString('ru-RU') + ' · ' + now.toLocaleTimeString('ru-RU', {hour:'2-digit',minute:'2-digit'});
+
+  sendResults(cheat);
+}
+
+// ============================================================
+// SEND TO GOOGLE SHEETS
+// ============================================================
+async function sendResults(cheat) {
+  const sendEl = document.getElementById('sendStatus');
+  sendEl.className = 'send-status sending';
+  sendEl.textContent = '⏳ Отправка результатов...';
+
+  const payload = {
+    name: state.name,
+    klass: state.klass,
+    variant: state.variant,
+    score: state.score,
+    total: 17,
+    attemptType: state.attemptType,
+    cheat: cheat,
+    timestamp: new Date().toISOString(),
+    answers: JSON.stringify(state.answers)
+  };
+
+  try {
+    await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    sendEl.className = 'send-status sent';
+    sendEl.textContent = '✅ Результаты отправлены учителю';
+  } catch (e) {
+    sendEl.className = 'send-status error';
+    sendEl.textContent = '⚠️ Ошибка отправки. Сообщите учителю вручную.';
+  }
+}
+</script>
+</body>
+</html>
